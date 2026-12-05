@@ -1,5 +1,19 @@
 # Build your application
 
+## What runs where
+
+This starter primarily shares a reusable **device front end**, with a working demo bridge. The device does not log in to Google or call a transcription API.
+
+| Device firmware (included) | Bridge (included) | Your Mac / server integration (to build) |
+| --- | --- | --- |
+| Task list and local task actions | Snapshots, deltas and operation deduplication | Read/write tasks in your own service |
+| Agenda and event display | Provider event schema and synchronization | Google Calendar OAuth, event retrieval, token refresh and calendar selection |
+| Microphone, dictation and timed meeting recording | Resumable audio upload and encrypted storage | Speech-to-text, summaries and other audio processing |
+| Inbox note list and detail; recording status | Provider note schema | Create notes from processed audio and return them in `read()` |
+| Offline snapshot, pending actions and sleep | Reconnection / synchronization protocol | Application-specific behavior and conflict policies |
+
+A meeting recording is an audio recording, not an automatically created calendar event. The demo notes are sample content, not transcripts. You can run your integration on a Mac alongside the bridge or host it on another server; no native Mac application is supplied.
+
 ## Replace the provider
 
 The bridge owns device pairing, authentication, synchronization, deduplication and recording storage. A provider owns application data and actions. Its methods are asynchronous:
@@ -41,6 +55,12 @@ The bridge remembers successful operation IDs for 60 days. This handles duplicat
 
 The demo uses a persistent encrypted `Vault`, so completed tasks survive restarts. A provider can use the same storage helper or a database. Keep API keys in environment variables, never in firmware or source files.
 
+## Connect a calendar
+
+The agenda already renders the provider's `events`. To connect Google Calendar, implement authorization and event retrieval in your server-side provider, then map results to the event fields in `schema.py`: a stable `id`, `title`, ISO `start` and `end`, `all_day`, `location` and `calendar`. Keep OAuth credentials and refreshed tokens on the server. Choose which calendars and date window to include, and handle pagination, API errors and recurring instances in that integration.
+
+The starter has no Google Calendar connector or OAuth flow. Its agenda is a display; calendar editing and any audio-to-calendar workflow need their own actions and server implementation. Events cached on the Sticky remain readable offline but cannot acquire new server changes until the next successful sync.
+
 ## Add or change screens
 
 `firmware/src/main.cpp` initializes hardware, loads the saved snapshot and starts the UI and network task. The UI never waits for a network request. Its input handlers enqueue actions; the network task sends them later.
@@ -61,6 +81,18 @@ The microphone writes mono Ogg Opus at 16 kHz, with resumable uploads to the bri
 An integration can iterate `Recordings.of(account)`, select completed records, read decrypted chunks with `Recordings.audio(account, device_id, id)`, and create a note through its application API. Run processing in a separate worker or an explicit application lifecycle task. Key jobs by `(account, device_id, recording_id)`, persist progress, and make note creation idempotent. Return created notes in the next provider snapshot. For a device-side "processed" state, implement the protocol's optional `transcribed` list as well; the starter bridge does not currently emit it.
 
 Do not process partial uploads. Audio is an arbitrary uploaded file until your processor validates it. The bridge accepts up to 64 MiB per recording in chunks of at most 64 KiB.
+
+## Sleep and battery
+
+The default policy in `firmware/src/power/power_mode.cpp` is:
+
+- On battery, sleep after 3 minutes without interaction, or 30 seconds with the contact card in front. Automatic sleep waits while recording, uploading audio or setting up Wi-Fi.
+- A top-button click requests sleep immediately, including while connected to USB. Sleep is refused while recording.
+- Keep the selected screen, contact card or uploaded picture on the e-paper, with a band showing the last synchronization and battery charge. Turn off Wi-Fi and touch sampling; retain RAM in light sleep.
+- Wake on a button, reconnect and sync. The wake-up press is consumed. A timer also wakes for synchronization every 30 minutes, deferring night wakes until 07:00 between 23:00 and 07:00 in the device timezone.
+- Show a low-battery warning so a retained e-paper image is not mistaken for a responsive device when the battery runs out.
+
+The maintainer's informal estimate is **roughly two weeks using sleep without recording**. There is no controlled battery benchmark for this starter release. Recording duration, wireless conditions, synchronization frequency, screen refreshes, hardware and battery condition all change runtime; measure your own application's workload. The documentation video only illustrates the sleep screen and does not measure power consumption.
 
 ## Keep the hardware foundations
 

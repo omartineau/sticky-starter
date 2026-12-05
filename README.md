@@ -2,13 +2,42 @@
 
 Build your own small application for the **Seeed reTerminal Sticky**: a touchscreen e-paper device with Wi-Fi, buttons, a microphone and a battery.
 
-This is a working starter application you can fork and change. It includes reusable device foundations, a flashable example firmware, and a Python server with a small provider interface. The demo shows tasks, an agenda, notes and a contact card, and records voice memos and meetings.
+A flashable starter for a quiet desk companion: **synchronized or offline tasks, an agenda, an Inbox, voice capture and battery-saving sleep**. Fork the device front end and connect it to your own application through the included Python demo server.
 
-![Browser walkthrough: pair a device, complete a task, personalize a card, and explore pictures and recordings](docs/media/demo.gif)
+## On the Sticky
 
-A 24-second walkthrough of the real browser demo, using fictional data and a simulated device client. The browser and Sticky use the same provider and device protocol. [Watch the MP4](docs/media/demo.mp4) · [Browse the screenshots](docs/media/README.md).
+| Feature | What you can do |
+| --- | --- |
+| **Tasks** | Read priorities and due dates; tap to complete or reopen a task. |
+| **Synchronized / offline** | Keep the latest tasks, events and notes on the device. Task changes apply immediately and queue for synchronization when the server is reachable again. Snapshots and queued actions survive restarts. |
+| **Agenda** | Browse events from your provider, with a daily timeline and the current meeting highlighted. |
+| **Inbox & voice notes** | Read provider notes, hold the top button to dictate, and see recordings waiting to be sent or processed. |
+| **Meeting recording** | Choose a duration, record while using other screens, and stop manually or at the time limit. Audio saves locally, with resumable uploads to the server. |
+| **Sleep** | Automatic sleep on battery or one-button sleep; Wi-Fi and touch switch off while the e-paper keeps the screen, a contact card or your chosen picture. Buttons wake the device. |
+| **Contact card** | Display a personal card and a scannable vCard QR code, including during sleep. |
+
+**Bring your own integrations.** The firmware supplies the device experience; the bridge supplies pairing, synchronization, queued actions and audio storage. **Google Calendar integration, speech-to-text, meeting summaries and automatically turning recordings into Inbox notes are not included.** Implement those in your provider / processing service running on your Mac or another server. The demo uses fictional tasks, events and notes. [See the integration boundaries](docs/extending.md#what-runs-where).
+
+**Battery life:** the maintainer estimates roughly **two weeks** from informal use of the sleep system **without recording**. This is not a measured benchmark or a guaranteed runtime. Wi-Fi conditions, wake frequency, refreshes and audio use affect the result. By default, battery sleep starts after 3 minutes idle (30 seconds on the contact card), with periodic sync wakes every 30 minutes and a quiet period from 23:00 to 07:00. [Sleep behavior and limits](docs/extending.md#sleep-and-battery).
+
+## See the device interface
+
+![Device UI walkthrough: tasks, offline use, agenda, voice notes, meetings and sleep](docs/media/demo.gif)
+
+Large, readable views of the **actual LVGL firmware screens**, rendered on a computer with fictional data. The walkthrough starts with everyday device use; Wi-Fi and pairing come last. It is not a camera recording of the physical panel, and does not demonstrate microphone quality, radio behavior or battery life. The device UI currently uses French labels; the captions and documentation are in English.
+
+**[Watch the MP4](docs/media/demo.mp4)** · [Device screenshots and capture method](docs/media/README.md) · [Server dashboard walkthrough](docs/media/bridge-demo.mp4)
 
 **[Download a firmware release](https://github.com/omartineau/sticky-starter/releases)** · [Build your application](docs/extending.md) · [Device protocol](docs/protocol.md) · [Hardware](docs/hardware.md)
+
+## Included foundations
+
+- ESP-IDF / PlatformIO firmware for ESP32-S3, 32 MB flash and 8 MB PSRAM.
+- 480 × 800 portrait interface using LVGL; SSD1677 / SSD2677 display drivers and GT911 touch.
+- Wi-Fi setup from a phone, remembered networks and a runtime server address. The same release binary works with your own bridge.
+- Manual device pairing, per-device tokens, encrypted server storage, a local dashboard and a browser demo.
+- Python `read()` / `perform()` extension points, an example provider, tests, and firmware release automation.
+- Backup, restore and flash tools, plus an optional browser installer in each firmware bundle.
 
 ```mermaid
 flowchart LR
@@ -16,16 +45,6 @@ flowchart LR
     B <--> C[Bridge: pairing, sync, actions, audio]
     C <-->|Wi-Fi / HTTP or HTTPS| D[Sticky: display, touch, offline state]
 ```
-
-## What you get
-
-- ESP-IDF / PlatformIO firmware for ESP32-S3, 32 MB flash and 8 MB PSRAM.
-- 480 × 800 portrait interface using LVGL; SSD1677 / SSD2677 display drivers and GT911 touch.
-- Wi-Fi setup from a phone, with remembered networks and a runtime server address. The same release binary works with your own bridge.
-- Local snapshots, queued task actions and resumable audio uploads. Device data survives restarts and network outages.
-- Manual device pairing, per-device tokens, encrypted server storage, a local dashboard and a browser demo.
-- Python `read()` / `perform()` extension points, an example provider, tests, and firmware release automation.
-- Backup, restore and flash tools, plus an optional browser installer in each firmware bundle.
 
 No cloud account is required. The demo makes no application-service calls; Wi-Fi time synchronization uses NTP. Audio stays on your server unless you add a processing integration.
 
@@ -105,6 +124,8 @@ python3 scripts/demo_client.py
 ```
 
 Enter its pairing code in the dashboard. The client requests a snapshot, toggles a task, repeats the same operation to demonstrate deduplication, and requests a delta.
+
+To render the actual device screens on your computer with fictional fixtures, use the [headless UI capture tool](scripts/ui_capture/README.md) that generates this repository's screenshots and video.
 
 ## Make it yours
 
