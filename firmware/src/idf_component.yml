@@ -1,0 +1,5 @@
+dependencies:
+  espressif/button: "4.1.6"
+  lvgl/lvgl: "~9.2.2"
+  joltwallet/littlefs: "~1.14"
+  espressif/esp_audio_codec: "~2.3"

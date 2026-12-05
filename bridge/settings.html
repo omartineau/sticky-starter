@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky Starter</title>
+<style>
+:root {color-scheme:light; font:16px/1.5 system-ui,sans-serif; color:#23272b; background:#f4f2eb}
+body{max-width:900px;margin:48px auto;padding:0 24px} h1{font-size:38px;letter-spacing:-1.5px;margin-bottom:8px}h2{font-size:21px}
+small,.muted{color:#596269}a{color:#126657}section{background:white;border:1px solid #d6d8d1;border-radius:14px;padding:24px;margin:24px 0}
+label{display:block;margin:12px 0}input{font:inherit;padding:10px;border:1px solid #bec5c1;border-radius:6px;max-width:100%;box-sizing:border-box}
+button,.button{font:inherit;background:#126657;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.secondary{color:#126657;background:#e8f1ed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 20px}.grid input{width:100%}
+.notice{padding:14px 18px;background:#fff2cf;border-radius:10px}.device{padding:14px 0;border-top:1px solid #ddd}audio{display:block;max-width:100%;margin:12px 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px}pre{white-space:pre-wrap}
+</style>
+<header><div><h1>Sticky Starter</h1><p class="muted">A small application, on your desk.</p></div>{% if email %}<form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="secondary">Sign out</button></form>{% endif %}</header>
+{% if demo %}<p class="notice">Local demo · fictional data, no external account. {% if not password_required %}Use on a trusted network; anyone who can reach this server can open its dashboard.{% endif %}</p>{% endif %}
+{% if message %}<p role="status" class="notice">{{ {'connected':'Dashboard opened.', 'linked':'Device paired. It will sync shortly.', 'wrong_code':'That pairing code was not found.', 'blocked':'Too many attempts. Try again later.', 'error':'Sign-in failed.', 'card_saved':'Card saved.', 'forgotten':'Device unpaired.', 'signed_out':'Signed out.'}.get(message, message.replace('_', ' ').capitalize()) }}</p>{% endif %}
+{% if not email %}
+<section><h2>Open your dashboard</h2><form action="/login" method="post"><input type="hidden" name="csrf" value="{{ csrf }}">{% if password_required %}<label>Password <input type="password" name="password" autocomplete="current-password" required></label>{% endif %}<button>Open dashboard</button></form></section>
+{% else %}
+<section><h2>Try the application</h2><p>Preview the same tasks, agenda and notes that your Sticky receives. Tick a task here and sync the device to see the change.</p><a class="button" href="/preview">Open live demo</a></section>
+<section><h2>Pair your Sticky</h2><p>Enter the six-digit code displayed on the device.</p><form action="/settings/link" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Pairing code <input name="code" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" required placeholder="123 456"></label><button>Pair device</button></form>
+{% for d in devices %}<div class="device"><strong>{{ d.device_id }}</strong> · Last sync: {{ d.seen or 'Waiting' }}<form action="/settings/forget" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="device" value="{{ d.id }}"><button class="secondary">Unpair</button></form></div>{% endfor %}</section>
+<section id="carte"><h2>Your card</h2><form action="/settings/card" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><div class="grid">{% for name,label in [('first_name','First name'),('last_name','Last name'),('title','Role'),('company','Company'),('phone','Phone (include country code)'),('email','Email'),('website','Website')] %}<label>{{ label }}<input name="{{ name }}" value="{{ card.get(name, '') }}"></label>{% endfor %}</div><button>Save card</button></form></section>
+<section id="veille"><h2>Sleep pictures</h2><p>Upload an image to keep on the e-paper display while the device sleeps. Up to {{ picture_limit }} images, {{ picture_megabytes }} MB each.</p><form action="/settings/picture" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Image <input type="file" name="picture" accept="image/*" required></label><button>Upload image</button></form>{% for p in pictures %}<div class="device"><a href="/pictures/{{ p.id }}.png">{{ p.name }}</a><form action="/settings/picture/forget" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="picture" value="{{ p.id }}"><button class="secondary">Remove</button></form></div>{% endfor %}</section>
+<section><h2>Recordings</h2><p>Hold the voice button for a memo, or open Meeting on the Sticky. Audio uploads when Wi-Fi returns. The starter stores it on this server; automatic transcription is an application extension.</p>{% for r in recordings %}<div class="device"><strong>{{ r.kind }} · {{ r.date }}</strong> · {{ r.duration }} · {{ r.status }}{% if r.audio %}<audio controls preload="none" src="/recordings/{{ r.id }}.opus?device={{ r.device }}"></audio><a href="/recordings/{{ r.id }}.opus?device={{ r.device }}&amp;download=1">Download recording</a>{% endif %}</div>{% else %}<p class="muted">No recordings yet.</p>{% endfor %}</section>
+{% endif %}
+<footer><small>Sticky Starter · ESP32-S3 + e-paper + your application</small></footer>
+</html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Install Sticky Starter</title>
+<style>body{font:18px/1.6 system-ui;color:#222;background:#f4f2eb;max-width:740px;margin:64px auto;padding:0 24px}h1{font-size:48px;line-height:1.1;letter-spacing:-2px}small{color:#626b67}.card{background:white;border:1px solid #d6d8d1;padding:24px;border-radius:16px;margin:24px 0}button,a.button{font:inherit;background:#126657;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}a{color:#126657}li{margin:10px 0}code{font-size:15px}</style>
+<p><small>ESP32-S3 · 3.97-inch e-paper · Your application</small></p><h1>Make a small tool<br>for your desk.</h1><p>Sticky Starter is a reusable firmware and Python server for the Seeed reTerminal Sticky. Start with tasks, an agenda and notes, then connect your own service.</p>
+<div class="card"><h2>Install the demo firmware</h2><p>For the <strong>Seeed reTerminal Sticky with 32 MB flash and 8 MB PSRAM</strong>. Back up your device before installing. Choose <strong>Erase device</strong> for a first installation: it replaces the previous firmware and stored data.</p>
+<esp-web-install-button manifest="manifest.json"><button slot="activate">Connect and install</button><span slot="unsupported">Open this page in a browser with Web Serial support, such as desktop Chrome or Edge.</span></esp-web-install-button>
+<p><small>The installer needs HTTPS or localhost and a USB data cable. Wi-Fi setup happens on the Sticky after installation.</small></p></div>
+<ol><li><a href="https://github.com/omartineau/sticky-starter#quick-start">Start the demo server</a> on your computer.</li><li>On the Sticky, swipe down → Configuration → Ajouter un réseau. Scan the Wi-Fi QR code.</li><li>Save the server address (for example <code>http://192.168.1.10:8090</code>), then reopen the portal to add your Wi-Fi network.</li><li>Open the server dashboard and enter the six-digit pairing code shown on the device.</li></ol>
+<p><a href="https://github.com/omartineau/sticky-starter">Source, documentation and extensions →</a></p>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+</html>

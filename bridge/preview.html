@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Live demo · Sticky Starter</title>
+<style>
+body{font:16px/1.5 system-ui;background:#f4f2eb;color:#23272b;margin:32px auto;padding:0 24px;max-width:960px}a{color:#126657}h1{font-size:36px;letter-spacing:-1px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}section{border:1px solid #ddd;background:white;padding:22px;border-radius:14px}h2{font-size:20px}article,form{padding:14px 0;border-top:1px solid #ddd}button{font:inherit;text-align:left;background:none;border:0;cursor:pointer;display:flex;gap:10px;align-items:flex-start}button span{font-size:23px;line-height:1}.done{text-decoration:line-through;color:#666}pre{font:inherit;white-space:pre-wrap}small{color:#596269}
+</style><a href="/settings">← Dashboard</a><h1>Your desk, in sync.</h1><p>This is live provider data. Complete a task, then sync your Sticky. Refresh this page to see changes made on the device.</p><div class="board">
+<section><h2>Tasks</h2>{% for t in data.tasks %}<form method="post" action="/preview/task"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="key" value="{{ t.key }}"><input type="hidden" name="done" value="{{ '0' if t.done else '1' }}"><button aria-label="{{ 'Reopen' if t.done else 'Complete' }} {{ t.title }}"><span aria-hidden="true">{{ '☑' if t.done else '☐' }}</span><div class="{{ 'done' if t.done else '' }}">{{ t.title }}</div></button></form>{% else %}<p>No tasks.</p>{% endfor %}</section>
+<section><h2>Agenda</h2>{% for e in data.events %}<article><strong>{{ e.title }}</strong><p><small>{{ e.start }}<br>{{ e.location or '' }}</small></p></article>{% else %}<p>No events.</p>{% endfor %}</section>
+<section><h2>Notes</h2>{% for n in data.notes %}<article><strong>{{ n.title }}</strong><pre>{{ n.text }}</pre></article>{% else %}<p>No notes.</p>{% endfor %}</section>
+</div></html>

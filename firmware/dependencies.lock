@@ -1,0 +1,39 @@
+dependencies:
+  espressif/button:
+    component_hash: d0afa32f0e50d60bc0c6fc23f7eea98adc6b02cfe70b590bc52c23c506745287
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 4.1.6
+  espressif/cmake_utilities:
+    component_hash: afc935d5a93cda71ce3223b817de128d07484439d585e6fe613bde820e17f36a
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.4.1
+  espressif/esp_audio_codec:
+    component_hash: 04c2f0d5eca207cdfabd3aafc50ef4bca53532115ddf7689e5cfabd00eb88b02
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 2.3.0
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 5.4.1
+  joltwallet/littlefs:
+    component_hash: 362f1f5beb5087b0c60169aff82676d2d0ffc991ead975212b0cba95959181c5
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.14.8
+  lvgl/lvgl:
+    component_hash: 096c69af22eaf8a2b721e3913da91918c5e6bf1a762a113ec01f401aa61337a0
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 9.2.2
+manifest_hash: 88bed737872455b8c3f219ee38582a2d680e781065b2aed5a5839120347a1933
+target: esp32s3
+version: 1.0.0

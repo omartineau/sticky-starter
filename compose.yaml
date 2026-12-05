@@ -1,0 +1,13 @@
+services:
+  bridge:
+    build: ./bridge
+    ports:
+      - "8090:8090"
+    volumes:
+      - sticky-data:/data
+    environment:
+      STICKY_PROVIDER: demo
+      STICKY_PUBLIC_URL: ${STICKY_PUBLIC_URL:-http://localhost:8090}
+      STICKY_ADMIN_PASSWORD: ${STICKY_ADMIN_PASSWORD:-}
+volumes:
+  sticky-data:

@@ -1,0 +1,24 @@
+[project]
+name = "sticky-starter-bridge"
+version = "0.1.0"
+description = "A local-first application starter for the Seeed reTerminal Sticky"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "fastapi>=0.135,<1",
+    "uvicorn>=0.41,<1",
+    "jinja2>=3.1.6,<4",
+    "cryptography>=46,<51",
+    "pillow>=13,<14",
+    "python-multipart>=0.0.34,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false
