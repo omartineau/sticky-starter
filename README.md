@@ -149,6 +149,7 @@ For a different on-device application, change `firmware/src/ui/screens.cpp` and 
 cd bridge
 uv run pytest
 cd ..
+python3 scripts/audit_licenses.py
 c++ -std=c++17 -I firmware/src firmware/tests/bridge_url_test.cpp -o /tmp/sticky-url-test
 /tmp/sticky-url-test
 .venv/bin/pio run -d firmware
@@ -164,4 +165,6 @@ Server data is encrypted on disk; device flash and microSD audio are not. HTTP i
 
 ## License
 
-MIT for original code. Upstream hardware components, fonts, icons and downloaded libraries retain their own licenses. In particular, the audio codec component is restricted to use with Espressif products; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Independent community project, not an official Seeed firmware.
+MIT for original code. Upstream hardware components, fonts, icons and downloaded libraries retain their own licenses. In particular, the audio codec component is restricted to use with Espressif products. Keep the included notices when redistributing the starter or its firmware; the firmware archive also supplies the MPL-licensed public CA certificate sources.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md), the [dependency inventory](licenses/inventory.json) and the [distribution audit](docs/license-audit.md). Independent community project, not an official Seeed firmware.

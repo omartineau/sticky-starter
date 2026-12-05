@@ -1,0 +1,27 @@
+Mozilla CA certificate collection
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+The firmware uses the public CA collection supplied by ESP-IDF 5.4.1.
+cacrt_all.pem identifies its Mozilla source date as 2024-09-24. ESP-IDF
+adds cacrt_local.pem and converts these inputs into a compact binary
+representation using gen_crt_bundle.py. The input files are unmodified
+by Sticky Starter. They contain public trust anchors, not private keys.
+
+Source availability: the corrected firmware archive supplies the exact
+inputs as licenses/mozilla-ca/cacrt_all.pem.txt and cacrt_local.pem.txt,
+under MPL-2.0, with the conversion script (Apache-2.0). The .txt suffix
+only makes these public source documents easy to open. Remove it if
+passing the PEM files to the conversion script.
+
+The source is also available at:
+https://github.com/espressif/esp-idf/tree/v5.4.1/components/mbedtls/esp_crt_bundle
+
+Mozilla source and collection license:
+https://hg.mozilla.org/projects/nss/file/tip/lib/ckfw/builtins/certdata.txt
+https://curl.se/docs/caextract.html
+
+The MPL applies to this collection and modifications to it; it does not
+replace the licenses of the separate application and SDK source files.

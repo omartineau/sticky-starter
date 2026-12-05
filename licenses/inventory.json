@@ -1,0 +1,379 @@
+{
+  "reviewed_on": "2026-12-05",
+  "baseline_commit": "1681da6b32519ad7fdd8f8349611b1d4e3c50591",
+  "scope": "Public repository, v0.1.0 ESP32-S3 firmware and documentation media; no prebuilt server image. Not a complete transitive SPDX SBOM.",
+  "required_notices": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "bridge/LICENSE",
+    "firmware/LICENSE.bunny",
+    "firmware/src/ui/fonts/LICENSE-Inter.txt",
+    "firmware/src/ui/images/LICENSE-Lucide.txt",
+    "licenses/fonts/Font-Awesome-LICENSE.txt",
+    "licenses/fonts/Font-Awesome-OFL.txt",
+    "licenses/fonts/Montserrat-OFL.txt",
+    "licenses/freeink/LICENSE",
+    "licenses/freeink/NOTICE",
+    "licenses/mozilla-ca/LICENSE",
+    "licenses/mozilla-ca/NOTICE",
+    "licenses/opus/COPYING",
+    "licenses/papyrix/LICENSE",
+    "licenses/tlsf/LICENSE"
+  ],
+  "reviewed_inputs": {
+    "firmware/platformio.ini": "7948184119e23179e1a82fe6554013b0d6ccc45e3650866978196c2e30064855",
+    "firmware/dependencies.lock": "c4c50da645acf5e4226e9ff1b68f48de89fcf773450766e178929fd4a7f69bd9",
+    "firmware/src/idf_component.yml": "46fdb699fca0897ed0a91423584e3c532f8c02a760155531d774d1ba400e57ab",
+    "firmware/sdkconfig.defaults": "c7692cd7ed6d61e9f7de0068b98d3660981b6519f54ee0fd38a341cd56984ddb",
+    "bridge/pyproject.toml": "378acf874e49707c0fa8b509bb7e1dbe6b1d6b2dc798aeb7ce3d763f187cdbb9",
+    "bridge/uv.lock": "23be4aba8e4f9010c130470446adc1e10388858c969b80ac6441097414e3203f",
+    "bridge/Dockerfile": "4ae969d01a7f47ddf82d9779f8b97aff487c5942620ef9237abd18aa3b1f578d",
+    "requirements-dev.txt": "d7776f0e5997a0d584f9de067890c9e302da8838b6caae9f0d3c6f280e71dcd5",
+    "site/index.html": "652a6d7facc8f558fd5f972bea3793d38b20c728bf362bfe5247f662518357b3"
+  },
+  "required_bundle_notices": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE.bunny",
+    "LICENSE-Inter.txt",
+    "LICENSE-Lucide.txt",
+    "licenses/sticky-starter/inventory.json",
+    "licenses/sticky-starter/fonts/Font-Awesome-LICENSE.txt",
+    "licenses/sticky-starter/fonts/Font-Awesome-OFL.txt",
+    "licenses/sticky-starter/fonts/Montserrat-OFL.txt",
+    "licenses/sticky-starter/freeink/LICENSE",
+    "licenses/sticky-starter/freeink/NOTICE",
+    "licenses/sticky-starter/mozilla-ca/LICENSE",
+    "licenses/sticky-starter/mozilla-ca/NOTICE",
+    "licenses/sticky-starter/opus/COPYING",
+    "licenses/sticky-starter/papyrix/LICENSE",
+    "licenses/sticky-starter/tlsf/LICENSE",
+    "licenses/managed-components/lvgl__lvgl/LICENCE.txt",
+    "licenses/managed-components/espressif__esp_audio_codec/LICENSE",
+    "licenses/managed-components/espressif__button/license.txt",
+    "licenses/managed-components/joltwallet__littlefs/LICENSE",
+    "licenses/managed-components/joltwallet__littlefs/src/littlefs/LICENSE.md",
+    "licenses/managed-components/HEADER_NOTICES.txt",
+    "licenses/esp-idf/LICENSE",
+    "licenses/esp-idf/HEADER_NOTICES.txt",
+    "licenses/esp-idf/components/wpa_supplicant/README",
+    "licenses/mozilla-ca/LICENSE",
+    "licenses/mozilla-ca/NOTICE",
+    "licenses/mozilla-ca/cacrt_all.pem.txt",
+    "licenses/mozilla-ca/cacrt_local.pem.txt",
+    "licenses/mozilla-ca/gen_crt_bundle.py",
+    "licenses/toolchain/gcc/COPYING3",
+    "licenses/toolchain/gcc/COPYING.RUNTIME",
+    "licenses/toolchain/newlib/COPYING.NEWLIB"
+  ],
+  "firmware_components": [
+    {
+      "name": "ESP-IDF",
+      "version": "5.4.1",
+      "license": "Apache-2.0 AND component-specific notices"
+    },
+    {
+      "name": "espressif/button",
+      "version": "4.1.6",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "espressif/cmake_utilities",
+      "version": "1.4.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "espressif/esp_audio_codec",
+      "version": "2.3.0",
+      "license": "LicenseRef-Espressif-Modified-MIT"
+    },
+    {
+      "name": "Opus",
+      "version": "inside esp_audio_codec 2.3.0; upstream revision unspecified",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "joltwallet/littlefs",
+      "version": "1.14.8",
+      "license": "MIT AND BSD-3-Clause"
+    },
+    {
+      "name": "lvgl/lvgl",
+      "version": "9.2.2",
+      "license": "MIT"
+    },
+    {
+      "name": "Montserrat and Font Awesome font glyphs",
+      "version": "bundled in LVGL 9.2.2; exact font revisions unspecified",
+      "license": "OFL-1.1"
+    },
+    {
+      "name": "Nayuki QR generator",
+      "version": "bundled in LVGL 9.2.2",
+      "license": "MIT"
+    },
+    {
+      "name": "Mozilla CA collection",
+      "version": "ESP-IDF 5.4.1; Mozilla source date 2024-09-24",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "GCC libgcc and libstdc++",
+      "version": "14.2.0+20241119",
+      "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
+    },
+    {
+      "name": "Newlib",
+      "version": "bundled in Xtensa toolchain 14.2.0+20241119",
+      "license": "LicenseRef-Newlib-Multiple-Permissive"
+    },
+    {
+      "name": "TLSF",
+      "version": "ESP-IDF 5.4.1 adaptation; Matthew Conte 2006-2016",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "python_dependencies": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/annotated-doc/0.0.7/",
+      "redistributed_here": false
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/annotated-types/0.8.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/anyio/4.16.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "declared_license": "MPL-2.0",
+      "scope": "development",
+      "source": "https://pypi.org/project/certifi/2026.11.20/",
+      "redistributed_here": false
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "declared_license": "MIT-0",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/cffi/2.1.1/",
+      "redistributed_here": false
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/click/8.5.1/",
+      "redistributed_here": false
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/colorama/0.4.6/",
+      "redistributed_here": false
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/cryptography/50.0.2/",
+      "redistributed_here": false
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.1",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/fastapi/0.165.1/",
+      "redistributed_here": false
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/h11/0.16.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "declared_license": "BSD-3-Clause",
+      "scope": "development",
+      "source": "https://pypi.org/project/httpcore/1.0.9/",
+      "redistributed_here": false
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "declared_license": "BSD-3-Clause",
+      "scope": "development",
+      "source": "https://pypi.org/project/httpx/0.29.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/idna/3.21/",
+      "redistributed_here": false
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "declared_license": "MIT",
+      "scope": "development",
+      "source": "https://pypi.org/project/iniconfig/2.3.1/",
+      "redistributed_here": false
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/jinja2/3.1.6/",
+      "redistributed_here": false
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/markupsafe/3.0.4/",
+      "redistributed_here": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "declared_license": "Apache-2.0",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/opentelemetry-api/1.46.1/",
+      "redistributed_here": false
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "declared_license": "Apache-2.0 OR BSD-2-Clause",
+      "scope": "development",
+      "source": "https://pypi.org/project/packaging/26.4/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "declared_license": "MIT-CMU",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/pillow/13.0.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "declared_license": "MIT",
+      "scope": "development",
+      "source": "https://pypi.org/project/pluggy/1.7.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/pycparser/3.12/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/pydantic/2.14.4/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/pydantic-core/2.50.5/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "declared_license": "BSD-2-Clause",
+      "scope": "development",
+      "source": "https://pypi.org/project/pygments/2.21.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "declared_license": "MIT",
+      "scope": "development",
+      "source": "https://pypi.org/project/pytest/9.2.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "declared_license": "Apache-2.0",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/python-multipart/0.0.34/",
+      "redistributed_here": false
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/starlette/1.10.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "declared_license": "PSF-2.0",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/typing-extensions/4.16.0/",
+      "redistributed_here": false
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "declared_license": "MIT",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/typing-inspection/0.4.5/",
+      "redistributed_here": false
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "declared_license": "BSD-3-Clause",
+      "scope": "runtime",
+      "source": "https://pypi.org/project/uvicorn/0.55.0/",
+      "redistributed_here": false
+    }
+  ],
+  "python_license_evidence": "Locked package metadata and accompanying dist-info licenses; colorama Windows-only package notice. Native wheels retain additional notices. See THIRD_PARTY_NOTICES.md."
+}

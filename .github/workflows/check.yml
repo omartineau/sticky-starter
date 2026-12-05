@@ -19,6 +19,7 @@ jobs:
       - run: uv sync --frozen --project bridge
       - run: uv run --project bridge pytest bridge/tests
       - run: python scripts/audit_public.py
+      - run: python scripts/audit_licenses.py
       - run: c++ -std=c++17 -I firmware/src firmware/tests/bridge_url_test.cpp -o /tmp/sticky-url-test && /tmp/sticky-url-test
   firmware:
     runs-on: ubuntu-latest
@@ -30,6 +31,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pio run -d firmware
       - run: python scripts/package_firmware.py
+      - run: python scripts/audit_licenses.py --bundle dist/sticky-starter
       - uses: actions/upload-artifact@v4
         with:
           name: sticky-starter-firmware
