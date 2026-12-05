@@ -4,6 +4,10 @@ Build your own small application for the **Seeed reTerminal Sticky**: a touchscr
 
 This is a working starter application you can fork and change. It includes reusable device foundations, a flashable example firmware, and a Python server with a small provider interface. The demo shows tasks, an agenda, notes and a contact card, and records voice memos and meetings.
 
+![Browser walkthrough: pair a device, complete a task, personalize a card, and explore pictures and recordings](docs/media/demo.gif)
+
+A 24-second walkthrough of the real browser demo, using fictional data and a simulated device client. The browser and Sticky use the same provider and device protocol. [Watch the MP4](docs/media/demo.mp4) · [Browse the screenshots](docs/media/README.md).
+
 **[Download a firmware release](https://github.com/omartineau/sticky-starter/releases)** · [Build your application](docs/extending.md) · [Device protocol](docs/protocol.md) · [Hardware](docs/hardware.md)
 
 ```mermaid
@@ -133,7 +137,7 @@ CI runs the server tests, host-side configuration checks, firmware build and rel
 
 ## Scope and known limits
 
-The initial target is the reTerminal Sticky, not arbitrary ESP32 boards. The firmware supports both panel models through the inherited drivers, but this extracted starter still needs on-device acceptance testing. Battery lifetime and the SSD2677 variant have not been measured here. On-device strings and the default device timezone (Europe/Paris) are inherited from the example; see the extension guide to change them.
+The initial target is the reTerminal Sticky, not arbitrary ESP32 boards. The published v0.1.0 firmware has been tested on one SSD1677 device: boot, display, touch navigation, Wi-Fi, pairing, synchronization and device task completion reaching the dashboard. See the [validation details](docs/flashing.md#validation-status). Audio, offline recovery, battery lifetime and the SSD2677 variant still need acceptance testing. On-device strings and the default device timezone (Europe/Paris) are inherited from the example; see the extension guide to change them.
 
 Server data is encrypted on disk; device flash and microSD audio are not. HTTP is provided for trusted-LAN development. Use HTTPS for a remotely hosted bridge. The app has USB installation, not an implemented OTA update flow. The source includes two OTA slots for future work.
 

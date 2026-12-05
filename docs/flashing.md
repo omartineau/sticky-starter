@@ -68,11 +68,21 @@ The HTML uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/). Its Jav
 
 ## Validation status
 
-The extracted starter is built and its bridge protocol is exercised in tests. It has not yet been flashed to the maintainer's device; that device is being preserved with its current application. Before treating a release as hardware validated, check:
+On 2026-12-05, the published **v0.1.0** release was installed on one ESP32-S3 reTerminal Sticky with an **SSD1677** display, following a verified 32 MiB backup and a clean flash. The written firmware was verified against the release image. The following checks passed:
 
-1. Cold boot and panel detection on each supported panel revision.
-2. Touch coordinates, menu gestures and all buttons.
-3. Server address setup, Wi-Fi onboarding, pairing and reconnection after restart.
+- Boot, panel initialization and full/fast display refreshes.
+- Display appearance and touch navigation, confirmed on the physical device.
+- Wi-Fi connection and automatic demo pairing with a local bridge.
+- Initial synchronization and two task completions made on the Sticky, reflected in the browser dashboard.
+- microSD mounting and microphone initialization; these initialization checks do not validate recording or playback.
+
+For this hardware test, Wi-Fi and the bridge address were provisioned through private runtime settings over USB; the public firmware binary was unchanged. Those settings and the original backup are not distributed. The GIF and screenshots show a separate browser demo with fictional data and a simulated device client; they are not a recording of the physical e-paper display.
+
+The following acceptance checks remain open:
+
+1. Repeated cold boots and panel detection on the SSD2677 revision.
+2. Exhaustive touch-coordinate, menu-gesture and button checks.
+3. Captive-portal server/Wi-Fi onboarding, manual on-device pairing and reconnection after restart.
 4. Offline task completion, later synchronization and recovery after a power cycle.
 5. Memo and meeting recording, microSD behavior, interrupted upload and playback.
 6. Battery sleep/wake, charger state and idle current.
