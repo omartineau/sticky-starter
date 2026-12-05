@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import sys
 
+from license_bundle import collect as collect_licenses
+
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.1.0"
 
@@ -26,6 +28,11 @@ def main():
     for _, name in parts:
         if not (build / name).is_file():
             parser.error(f"Missing {build / name}; run pio run -d firmware first")
+    packages = Path(os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio")) / "packages"
+    try:
+        collect_licenses(output, packages / "framework-espidf", packages / "toolchain-xtensa-esp-elf")
+    except ValueError as error:
+        parser.error(str(error))
     output.mkdir(parents=True, exist_ok=True)
     merged = output / "sticky-starter.bin"
     command = [sys.executable, "-m", "esptool", "--chip", "esp32s3", "merge-bin", "--output", str(merged),
@@ -44,24 +51,6 @@ def main():
         "From a checkout: python scripts/device.py flash --port PORT --image PATH/sticky-starter.bin --erase\n"
         "Configure Wi-Fi and server address from the device's setup portal.\n"
         "Documentation: https://github.com/omartineau/sticky-starter\n")
-    shutil.copyfile(ROOT / "LICENSE", output / "LICENSE")
-    shutil.copyfile(ROOT / "THIRD_PARTY_NOTICES.md", output / "THIRD_PARTY_NOTICES.md")
-    # Carry every bundled third-party license alongside prebuilt binaries.
-    for source in [ROOT / "firmware/LICENSE.bunny", ROOT / "firmware/src/ui/fonts/LICENSE-Inter.txt",
-                   ROOT / "firmware/src/ui/images/LICENSE-Lucide.txt"]:
-        shutil.copyfile(source, output / source.name)
-    components = ROOT / "firmware/managed_components"
-    for source in components.rglob("*") if components.exists() else []:
-        if source.is_file() and source.name.lower().startswith(("license", "copying", "notice")):
-            target = output / "licenses" / source.relative_to(components)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-    framework = Path(os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio")) / "packages/framework-espidf"
-    for source in framework.rglob("*") if framework.exists() else []:
-        if source.is_file() and source.name.lower().startswith(("license", "copying", "notice")):
-            target = output / "licenses/esp-idf" / source.relative_to(framework)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
     for source in (ROOT / "site").glob("*.html"):
         shutil.copyfile(source, output / source.name)
     print(f"Flashable bundle: {output}\nSHA-256: {digest}")
